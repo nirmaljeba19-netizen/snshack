@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoML Agent | Professional Predictive Modeling</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js for future dynamic visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Animated CSS Background Nodes -->
+    <div class="animated-bg">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <!-- Main Application Container (Glassmorphism layout) -->
+    <main class="app-container">
+
+        <!-- Header -->
+        <header class="glass-header">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <h1>Neuro<span class="highlight">Sync</span> Agent</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="active">Nexus</a>
+                <a href="#">Models</a>
+                <a href="#">Deployments</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">DA</div>
+            </div>
+        </header>
+
+        <!-- Dynamic Viewport -->
+        <section class="content-viewport" id="viewport">
+
+            <!-- View 1: Landing / Upload Data -->
+            <div class="view active-view" id="view-upload">
+                <div class="hero-text">
+                    <h2>Train Predictive Models with <span class="highlight animate-pulse">Zero</span> Coding.</h2>
+                    <p>Upload your messy datasets. Our AI autonomously cleans data, engineers features, and tunes the
+                        perfect model in minutes.</p>
+                </div>
+
+                <div class="upload-card glass-panel" id="drop-zone">
+                    <div class="upload-icon">📁</div>
+                    <h3>Drag & Drop your Dataset</h3>
+                    <p>Supports .CSV, .XLSX up to 500MB</p>
+                    <input type="file" id="file-input" accept=".csv, .xlsx" hidden>
+                    <button class="primary-btn" id="browse-btn">Browse Files</button>
+                </div>
+            </div>
+
+            <!-- View 2: Pipeline Configuration -->
+            <div class="view" id="view-config">
+                <div class="config-card glass-panel">
+                    <h3>Dataset Analyzed: <span id="filename-display" class="highlight">dataset.csv</span></h3>
+                    <div class="form-group">
+                        <label for="target-column">What do you want to predict? (Target Variable)</label>
+                        <select id="target-column" class="glass-select">
+                            <option value="">-- Autodetecting Columns --</option>
+                            <option value="churn">Customer Churn (Boolean)</option>
+                            <option value="sales">Future LTV (Numeric)</option>
+                            <option value="fraud">Fraud Risk (Categorical)</option>
+                        </select>
+                    </div>
+                    <button class="primary-btn run-btn" id="start-pipeline-btn">
+                        <span class="sparkle">🪄</span> Initiate Autonomous Training
+                    </button>
+                </div>
+            </div>
+
+            <!-- View 3: AI Pipeline Execution (The Agent Working) -->
+            <div class="view" id="view-pipeline">
+                <div class="pipeline-header">
+                    <h2>AutoML Agent is Working...</h2>
+                    <p class="subtitle" id="pipeline-status-text">Analyzing data distribution & missing values.</p>
+                </div>
+
+                <div class="pipeline-tracker glass-panel">
+                    <div class="step step-active" id="step-1">
+                        <div class="step-icon">1</div>
+                        <div class="step-info">
+                            <h4>Data Preprocessing</h4>
+                            <p>Imputing nulls, dropping outliers.</p>
+                        </div>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="step" id="step-2">
+                        <div class="step-icon">2</div>
+                        <div class="step-info">
+                            <h4>Feature Engineering</h4>
+                            <p>Generating polynomial/interactions.</p>
+                        </div>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="step" id="step-3">
+                        <div class="step-icon">3</div>
+                        <div class="step-info">
+                            <h4>Model Selection API</h4>
+                            <p>Benchmarking 15+ paradigms.</p>
+                        </div>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="step" id="step-4">
+                        <div class="step-icon">4</div>
+                        <div class="step-info">
+                            <h4>Hyperparameter Tuning</h4>
+                            <p>Optimizing optimal trees/layers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View 4: Results Dashboard & Explainability -->
+            <div class="view" id="view-results">
+                <div class="results-header">
+                    <h2>Training Complete. <span class="highlight">XGBoost Classifier Selected.</span></h2>
+                    <div class="deploy-actions">
+                        <button class="secondary-btn">Download .PKL</button>
+                        <button class="primary-btn glow-btn">Deploy to REST API</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Metric Card -->
+                    <div class="metric-card glass-panel">
+                        <p class="metric-title">Model Accuracy</p>
+                        <h3 class="metric-value">94.8%</h3>
+                        <p class="metric-delta positive">+12% vs Baseline</p>
+                    </div>
+
+                    <div class="metric-card glass-panel">
+                        <p class="metric-title">F1 Score</p>
+                        <h3 class="metric-value">0.92</h3>
+                    </div>
+
+                    <div class="metric-card glass-panel">
+                        <p class="metric-title">Training Time</p>
+                        <h3 class="metric-value">3m 42s</h3>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="chart-card glass-panel large-span">
+                        <h3>Automated Feature Explanations (SHAP Values)</h3>
+                        <p class="chart-desc">What features drove the model's predictions the most?</p>
+                        <div class="chart-container">
+                            <canvas id="shapChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card glass-panel">
+                        <h3>Performance vs Models</h3>
+                        <div class="chart-container">
+                            <canvas id="benchmarkChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Detailed Output Modal -->
+        <div id="detail-modal" class="modal-overlay">
+            <div class="modal-content glass-panel">
+                <span class="close-btn" id="close-modal">&times;</span>
+                <h2 id="modal-title">Detailed Output</h2>
+                <pre><code id="modal-code"></code></pre>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
